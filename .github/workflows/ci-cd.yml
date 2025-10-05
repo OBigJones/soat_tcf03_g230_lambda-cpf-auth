@@ -12,7 +12,7 @@ on:
 env:
   PATH_PROJECT: ./SoatCpfAuth/
   AWS_REGION: us-east-1
-  LAMBDA_FUNCTION_NAME: teste-lambda
+  LAMBDA_FUNCTION_NAME: soat-lambda-cpf-auth
   ZIP_NAME: deployment-package.zip
 
 jobs:
