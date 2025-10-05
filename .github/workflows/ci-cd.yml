@@ -58,6 +58,7 @@ jobs:
           dotnet-version: '8.x'
 
       - name: Build, Publish e Zip do Lambda
+        working-directory: ${{env.PATH_PROJECT}}
         run: |
           rm -rf ./publish
 
@@ -77,6 +78,7 @@ jobs:
           aws-region: ${{ env.AWS_REGION }}
 
       - name: Update Lambda Function Code
+        working-directory: ${{env.PATH_PROJECT}}
         run: |
           # Envia o arquivo ZIP para a função na AWS
           aws lambda update-function-code \
@@ -85,6 +87,7 @@ jobs:
             --region ${{ env.AWS_REGION }}
 
       - name: Wait for Function Update to Complete
+        working-directory: ${{env.PATH_PROJECT}}
         run: |
           echo "Aguardando a conclusão da atualização da função..."
           aws lambda wait function-updated \
@@ -93,6 +96,7 @@ jobs:
           echo "Atualização da função concluída."
 
       - name: Publicar Nova Versão
+        working-directory: ${{env.PATH_PROJECT}}
         run: |
           aws lambda publish-version \
             --function-name ${{ env.LAMBDA_FUNCTION_NAME }} \
