@@ -1,4 +1,4 @@
-name: Deploy .NET Lambda
+name: CI - Build & Test (.NET)
 
 on:
   pull_request:
